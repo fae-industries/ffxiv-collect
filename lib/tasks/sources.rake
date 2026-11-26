@@ -6,6 +6,7 @@ namespace :sources do
 
     types_names = [
       { name_en: 'Achievement', name_de: 'Errungenschaft', name_fr: 'Hauts faits', name_ja: '' },
+      { name_en: 'Allied Society', name_de: 'Freundesvölker', name_fr: 'Peuples alliés', name_ja: '友好部族ク' },
       { name_en: 'Beastmaster', name_de: 'Bestienbändiger', name_fr: 'Dresseur', name_ja: '' },
       { name_en: 'Bozja', name_de: 'Bozja', name_fr: 'Bozja', name_ja: '' },
       { name_en: 'Blue Mage', name_de: 'Blaumagier', name_fr: 'Mage bleu', name_ja: '' },
@@ -32,7 +33,6 @@ namespace :sources do
       { name_en: 'Skybuilders', name_de: 'Himmelsstadt', name_fr: 'Azurée', name_ja: '' },
       { name_en: 'Treasure Hunt', name_de: 'Schatzsuche', name_fr: 'Chasse aux trésors', name_ja: '' },
       { name_en: 'Trial', name_de: 'Prüfung', name_fr: 'Défi', name_ja: '' },
-      { name_en: 'Tribal', name_de: 'Stammesvolk', name_fr: 'Tribus', name_ja: '' },
       { name_en: 'Ultimate Raid', name_de: 'Fataler Raid', name_fr: 'Raid fatal', name_ja: '' },
       { name_en: 'V&C Dungeon', name_de: 'Unstetes/Kurioses Gewölbe', name_fr: 'Donjon à embranchements', name_ja: '' },
       { name_en: 'Venture', name_de: 'Gehilfenunternehmung', name_fr: 'Tâches de servant', name_ja: '' },
