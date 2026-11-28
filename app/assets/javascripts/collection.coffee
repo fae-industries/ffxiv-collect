@@ -100,14 +100,14 @@ $ ->
 
   # Do not render the checkbox column if no character is selected
   if !data?.characterSelected
-    $('.check-ownership').remove()
+    $('.check-ownership').hide()
     $('.card-toggle').removeClass('card-toggle')
 
 
   # Do not render wishes unless a verified character is selected
   if !data?.characterSelected || !data?.characterVerified
-    $('th.wishlist, td.wishlist').remove()
-    wishes.remove()
+    $('th.wishlist, td.wishlist').hide()
+    wishes.hide()
 
   # Hide collectables of the specified types
   hidden_types = Cookies.get('hidden_types')?.split(',') || []
