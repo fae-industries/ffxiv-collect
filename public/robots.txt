@@ -1,8 +1,11 @@
 User-agent: *
 Disallow: /characters/
+Disallow: /database/
 Disallow: /fc/
 Disallow: /groups/
 Disallow: /leaderboards
 Disallow: /users/auth/discord
 Disallow: /users/auth/google_oauth2
 Disallow: /users/auth/xivauth
+Disallow: */add$
+Disallow: */wish$
