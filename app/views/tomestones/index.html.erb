@@ -77,7 +77,7 @@
               <% @items.each do |reward| %>
                 <tr>
                   <td><%= small_image(reward.collectable) %></td>
-                  <td><%= reward.collectable.name %></td>
+                  <td><%= database_link(:item, reward.collectable.name, reward.collectable.id) %></td>
                   <td class="text-center" data-value="<%= !reward.collectable.tradeable %>">
                     <%= reward_market_link(reward) %>
                   </td>
