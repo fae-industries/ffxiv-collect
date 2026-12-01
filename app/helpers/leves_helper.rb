@@ -9,7 +9,7 @@ module LevesHelper
       text = item
     end
 
-    database_link('item', text, leve.item_id) do
+    database_link(:item, text, leve.item_id) do
       content_tag(:div, class: 'd-inline-flex align-items-center') do
         content_tag(:div, small_image(leve.item), class: 'hide-sm mr-2') +
         content_tag(:span, text, class: 'underline')

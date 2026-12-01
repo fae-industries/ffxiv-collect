@@ -55,7 +55,7 @@
               >
                 <td class="text-center"><%= leve.level %></td>
                 <td>
-                  <%= database_link('leve', leve.name, leve.id) %>
+                  <%= database_link(:leve, leve.name, leve.id) %>
                   <% if leve.limited? %>
                     <%= far_icon('clock', data: { toggle: 'tooltip' }, title: t('tooltips.limited_leve')) %>
                   <% end %>
