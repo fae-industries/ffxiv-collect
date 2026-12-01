@@ -107,7 +107,8 @@ $ ->
   # Do not render wishes unless a verified character is selected
   if !data?.characterSelected || !data?.characterVerified
     $('th.wishlist, td.wishlist').hide()
-    wishes.hide()
+    # Remove the link so scrapers don't try to follow it
+    $('td.wishlist').empty()
 
   # Hide collectables of the specified types
   hidden_types = Cookies.get('hidden_types')?.split(',') || []
