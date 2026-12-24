@@ -1,4 +1,5 @@
 [submodule "xiv-data"]
   path = vendor/xiv-data
-  url = https://github.com/skyborn-industries/xiv-data
+  url = https://github.com/fae-industries/xiv-data
+  branch = main
   ignore = all
