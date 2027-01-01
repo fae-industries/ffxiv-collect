@@ -22,10 +22,7 @@
             <%= select_tag :gender, gender_filter_options(cookies[:gender]), class: 'form-control mb-2'%>
           <% end %>
           <% if @available_filters.include?(:patch_end) %>
-            <div class="d-flex align-items-center mb-2">
-              <%= select_tag :patch_end, patch_options_for_select(patches, cookies[:patch_end]), class: 'form-control'%>
-              <%= label_tag :patch_end, t('patch_end'), class: 'form-label ml-2 flex-grow-1 text-nowrap' %>
-            </div>
+            <%= select_tag :patch_end, patch_options_for_select(all_patches, cookies[:patch_end], prefix: '≤'), class: 'form-control'%>
           <% end %>
           <% %i(premium limited ranked_pvp armoire outfit unknown).each do |filter| %>
             <% if @available_filters.include?(filter) %>

@@ -390,7 +390,6 @@ tc:
   owned: "已擁有"
   ownership: "%{percent} 的角色擁有"
   patch: "版本"
-  patch_end: "最大版本"
   prices:
     price: "價格"
     updated: "更新"

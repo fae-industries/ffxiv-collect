@@ -1,6 +1,4 @@
 module CollectionsHelper
-  include Typeable
-
   def collectable_classes(collectable)
     "collectable#{' tradeable' if collectable.tradeable?}"
   end
@@ -106,8 +104,8 @@ module CollectionsHelper
     end
   end
 
-  def patches()
-    collectable_types.flat_map { |type| type[:model].distinct.pluck(:patch) }.compact.uniq
+  def all_patches
+    Redis.current.get('patches').split(',')
   end
 
   def ownership_options(selected = nil)
@@ -368,7 +366,7 @@ module CollectionsHelper
       when 'groups', 'free_companies'
         %i(premium limited ranked_pvp unknown)
       when 'search'
-        %i(owned tradeable patch_end gender premium limited ranked_pvp armoire unknown)
+        %i(owned tradeable gender premium limited ranked_pvp armoire unknown)
       when 'tomestones'
         %i(owned)
       when 'tools'
@@ -422,15 +420,18 @@ module CollectionsHelper
              return collectable_icon('Outfit')
            when :unknown
              'question'
+           when :patch_end
+            'eye-slash'
            end
 
     fa_icon(icon) if icon.present?
   end
 
-  def patch_options_for_select(patches, selected, expansions: false, all: true)
+  def patch_options_for_select(patches, selected, expansions: false, all: true, prefix: nil)
     # Collect all of the patch numbers and add the Patch text to the display values
     options = patches.map do |patch|
-      ["#{t('patch')} #{patch}", patch]
+      label = [prefix, t('patch'), patch].compact.join(' ')
+      [label, patch]
     end
 
     # Add special options for searching by expansion

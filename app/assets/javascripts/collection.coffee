@@ -150,13 +150,10 @@ $ ->
 
     # Show/hide spoiler adverse patch collectables if the filter is enabled
     patch_end = Cookies.get('patch_end')
-    if patch_end && patch_end.length > 0 && patch_end < 'all'
+    if $('#patch_end').length && patch_end && patch_end != 'all'
       $('.collectable[data-patch]').each ->
-        patch = $(this).data('patch')
-        if patch && patch > patch_end
+        if $(this).data('patch') > patch_end
           $(this).hide()
-        else if patch && patch <= patch_end
-          $(this).show()
 
     $('tr.collectable:visible').each (index) ->
       $(@).css('background-color', if index % 2 == 0 then 'rgba(0, 0, 0, 0.1)' else 'rgba(0, 0, 0, 0.2)')

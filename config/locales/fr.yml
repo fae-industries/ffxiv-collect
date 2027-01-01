@@ -460,7 +460,6 @@ fr:
   owned: "Possédé"
   ownership: "Possédé par %{percent} des personnages"
   patch: "Patch"
-  patch_end: "Patch maximal"
   premium: "Premium"
   prices:
     price: "Prix"
