@@ -1,5 +1,5 @@
 <% cards.each do |card| %>
-  <tr class="<%= collectable_classes(card) %>">
+  <tr class="<%= collectable_classes(card) %>" data-patch="<%= card.patch %>">
     <td class="hide-xs px-2">
       <%= card_number_badge(card) %>
     </td>

@@ -34,7 +34,7 @@
         <tbody>
           <% cache [@bardings.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @bardings.each do |barding| %>
-              <tr class="<%= collectable_classes(barding) %>">
+              <tr class="<%= collectable_classes(barding) %>" data-patch="<%= barding.patch %>">
                 <td data-value="<%= barding.order %>">
                   <%= link_to barding_path(barding) do %>
                     <%= small_image(barding) %>

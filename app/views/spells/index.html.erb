@@ -42,7 +42,7 @@
         <tbody>
           <% cache [@spells.cache_key_with_version, I18n.locale] do %>
             <% @spells.each do |spell| %>
-              <tr class="<%= collectable_classes(spell) %>">
+              <tr class="<%= collectable_classes(spell) %>" data-patch="<%= spell.patch %>">
                 <td class="number">
                   <%= link_to("#{t('spells.number')} #{spell.order}", spell_path(spell), class: 'unstyled') %>
                 </td>

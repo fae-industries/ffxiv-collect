@@ -44,7 +44,7 @@
         <tbody>
           <% cache [@orchestrions.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @orchestrions.each do |orchestrion| %>
-              <tr class="<%= category_row_classes(orchestrion) %>">
+              <tr class="<%= category_row_classes(orchestrion) %>" data-patch="<%= orchestrion.patch %>">
                 <td>
                   <%= link_to orchestrion_path(orchestrion) do %>
                     <%= small_image(orchestrion) %>

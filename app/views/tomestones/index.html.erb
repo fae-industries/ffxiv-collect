@@ -42,7 +42,7 @@
         <tbody>
           <% cache [@rewards.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @rewards.each do |reward| %>
-              <tr class="<%= collectable_classes(reward.collectable) %>" data-value="<%= reward.cost %>">
+              <tr class="<%= collectable_classes(reward.collectable) %>" data-value="<%= reward.cost %>" data-patch="<%= reward.collectable.patch %>">
                 <td><%= collectable_image_link(reward.collectable) %></td>
                 <td class="w-25"><%= collectable_name_link(reward.collectable) %></td>
                 <td class="w-50 hide-xs" data-value="<%= source_sort_value(reward.collectable) %>">

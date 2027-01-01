@@ -64,7 +64,7 @@
         <tbody>
           <% cache [@npcs.cache_key_with_version, I18n.locale] do %>
             <% @npcs.each do |npc| %>
-              <tr class="npc-row no-fade <%= collectable_classes(npc) %><%= ' excluded' if npc.excluded? %>">
+              <tr class="npc-row no-fade <%= collectable_classes(npc) %><%= ' excluded' if npc.excluded? %>" data-patch="<%= npc.patch %>">
                 <td class="npc-name"><%= link_to(format_npc_name(npc), npc_path(npc), class: 'name') %></td>
                 <td><%= location(npc.location, npc.x, npc.y) %></td>
                 <td class="hide-xs"><%= format_rules(npc) %></td>

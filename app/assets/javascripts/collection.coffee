@@ -148,6 +148,13 @@ $ ->
       else if Cookies.get('tradeable') == 'untradeable'
         $('.collectable.tradeable').hide()
 
+    # Show/hide spoiler adverse patch collectables if the filter is enabled
+    patch_end = Cookies.get('patch_end')
+    if $('#patch_end').length && patch_end && patch_end != 'all'
+      $('.collectable[data-patch]').each ->
+        if $(this).data('patch') > patch_end
+          $(this).hide()
+
     $('tr.collectable:visible').each (index) ->
       $(@).css('background-color', if index % 2 == 0 then 'rgba(0, 0, 0, 0.1)' else 'rgba(0, 0, 0, 0.2)')
 

@@ -50,7 +50,7 @@
         <tbody>
           <% cache [@spells.cache_key_with_version, I18n.locale] do %>
             <% @spells.each do |spell| %>
-              <tr class="collectable no-fade<%= ' owned' if owned?(spell.id) %>">
+              <tr class="collectable no-fade<%= ' owned' if owned?(spell.id) %>" data-patch="<%= spell.patch %>">
                 <td class="number"><%= t('spells.number') %> <%= spell.order %></td>
                 <td class="image-spell">
                   <%= link_to(spell_path(spell)) do %>

@@ -42,7 +42,7 @@
         <tbody>
           <% cache [@armoires.cache_key_with_version, I18n.locale] do %>
             <% @armoires.each do |armoire| %>
-              <tr class="<%= category_row_classes(armoire) %>">
+              <tr class="<%= category_row_classes(armoire) %>" data-patch="<%= armoire.patch %>">
                 <td data-value="<%= armoire.order_group %><%= armoire.order.to_s.rjust(3, '0') %>">
                   <%= link_to armoire_path(armoire) do %>
                     <%= small_image(armoire) %>

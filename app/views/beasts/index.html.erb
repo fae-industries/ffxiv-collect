@@ -36,7 +36,7 @@
         <tbody>
           <% cache [@beasts.cache_key_with_version, I18n.locale] do %>
             <% @beasts.each do |beast| %>
-              <tr class="<%= collectable_classes(beast) %>">
+              <tr class="<%= collectable_classes(beast) %>" data-patch="<%= beast.patch %>">
                 <td class="number">
                   <%= link_to("#{t('spells.number')} #{beast.order}", beast_path(beast), class: 'unstyled') %>
                 </td>

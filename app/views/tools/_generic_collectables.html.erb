@@ -32,7 +32,7 @@
           <% cache [@collectables, @price_cache_key, I18n.locale] do %>
             <% @collectables.values.flatten.sort_by(&:patch).reverse.each do |collectable| %>
               <tr class="<%= collectable_classes(collectable) %>"
-                data-value="<%= generic_collectable_value(collectable) %>">
+                data-value="<%= generic_collectable_value(collectable) %>" data-patch="<%= collectable.patch %>">
                 <td><%= collectable_image_link(collectable) %></td>
                 <td><%= collectable_name_link(collectable) %></td>
                 <td class="hide-xs" data-value="<%= source_sort_value(collectable) %>"><%= sources(collectable) %></td>

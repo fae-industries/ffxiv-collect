@@ -21,6 +21,9 @@
           <% if @available_filters.include?(:gender) %>
             <%= select_tag :gender, gender_filter_options(cookies[:gender]), class: 'form-control mb-2'%>
           <% end %>
+          <% if @available_filters.include?(:patch_end) %>
+            <%= select_tag :patch_end, patch_options_for_select(all_patches, cookies[:patch_end], prefix: '≤'), class: 'form-control'%>
+          <% end %>
           <% %i(premium limited ranked_pvp armoire outfit unknown).each do |filter| %>
             <% if @available_filters.include?(filter) %>
               <div class="d-flex align-items-center my-1">

@@ -40,7 +40,7 @@
         <tbody>
           <% cache [@minions.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @minions.each do |minion| %>
-              <tr class="<%= collectable_classes(minion) %>">
+              <tr class="<%= collectable_classes(minion) %>" data-patch="<%= minion.patch %>">
                 <td data-value="<%= minion.order %><%= minion.id.to_s.rjust(3, '0') %>">
                   <%= link_to(minion_path(minion)) do %>
                     <%= small_image(minion) %>

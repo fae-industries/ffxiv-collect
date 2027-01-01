@@ -36,6 +36,6 @@ class Frame < ApplicationRecord
   end
 
   def self.available_filters
-    %i(owned premium limited ranked_pvp unknown)
+    %i(owned patch_end premium limited ranked_pvp unknown)
   end
 end

@@ -104,6 +104,10 @@ module CollectionsHelper
     end
   end
 
+  def all_patches
+    Redis.current.get('patches').split(',')
+  end
+
   def ownership_options(selected = nil)
     options_for_select([[t('show_all'), 'all'], [t('only.owned'), 'owned'], [t('only.missing'), 'missing']], selected)
   end
@@ -357,7 +361,7 @@ module CollectionsHelper
         if action_name == 'index'
           %i(limited)
         else
-          %i(owned limited ranked_pvp)
+          %i(owned patch_end limited ranked_pvp)
         end
       when 'groups', 'free_companies'
         %i(premium limited ranked_pvp unknown)
@@ -416,15 +420,18 @@ module CollectionsHelper
              return collectable_icon('Outfit')
            when :unknown
              'question'
+           when :patch_end
+            'eye-slash'
            end
 
     fa_icon(icon) if icon.present?
   end
 
-  def patch_options_for_select(patches, selected, expansions: false, all: true)
+  def patch_options_for_select(patches, selected, expansions: false, all: true, prefix: nil)
     # Collect all of the patch numbers and add the Patch text to the display values
     options = patches.map do |patch|
-      ["#{t('patch')} #{patch}", patch]
+      label = [prefix, t('patch'), patch].compact.join(' ')
+      [label, patch]
     end
 
     # Add special options for searching by expansion

@@ -44,7 +44,7 @@
         </thead>
         <tbody>
           <% @achievements.each do |achievement| %>
-            <tr class="<%= collectable_classes(achievement) %>">
+            <tr class="<%= collectable_classes(achievement) %>" data-patch="<%= achievement.patch %>">
               <td>
                 <%= link_to(achievement_path(achievement)) do %>
                   <%= small_image(achievement) %>

@@ -56,7 +56,7 @@
         <tbody>
           <% cache [@collectables, @price_cache_key, I18n.locale] do %>
             <% @collectables.each do |collectable| %>
-              <tr class="<%= collectable_classes(collectable) %>" data-type="<%= collectable.class %>">
+              <tr class="<%= collectable_classes(collectable) %>" data-type="<%= collectable.class %>" data-patch="<%= collectable.patch %>">
                 <td><%= collectable_image_link(collectable) %></td>
                 <td><%= collectable_icon(collectable) %></td>
                 <td>

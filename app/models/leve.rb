@@ -45,7 +45,7 @@ class Leve < ApplicationRecord
   end
 
   def self.available_filters
-    %i(owned limited)
+    %i(owned patch_end limited)
   end
 
   def self.ransackable_attributes(auth_object = nil)

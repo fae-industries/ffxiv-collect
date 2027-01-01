@@ -38,7 +38,7 @@
         <tbody>
           <% cache [@emotes.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @emotes.each do |emote| %>
-              <tr class="<%= category_row_classes(emote) %>">
+              <tr class="<%= category_row_classes(emote) %>" data-patch="<%= emote.patch %>">
                 <td data-value="<%= emote.order %>">
                   <%= link_to emote_path(emote) do %>
                     <%= small_image(emote) %>

@@ -34,7 +34,7 @@
         <tbody>
           <% cache [@fashions.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @fashions.each do |fashion| %>
-              <tr class="<%= collectable_classes(fashion) %>">
+              <tr class="<%= collectable_classes(fashion) %>" data-patch="<%= fashion.patch %>">
                 <td data-value="<%= fashion.order %>">
                   <%= link_to fashion_path(fashion) do %>
                     <%= small_image(fashion) %>

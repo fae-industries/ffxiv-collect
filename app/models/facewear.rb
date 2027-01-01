@@ -34,6 +34,6 @@ class Facewear < ApplicationRecord
   end
 
   def self.available_filters
-    %i(owned tradeable limited ranked_pvp unknown)
+    %i(owned tradeable patch_end limited ranked_pvp unknown)
   end
 end

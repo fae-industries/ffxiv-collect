@@ -37,7 +37,7 @@
         <tbody>
           <% cache [@hairstyles.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @hairstyles.each do |hairstyle| %>
-              <tr class="<%= collectable_classes(hairstyle) %>">
+              <tr class="<%= collectable_classes(hairstyle) %>" data-patch="<%= hairstyle.patch %>">
                 <td data-value="<%= hairstyle.id %>">
                   <%= link_to hairstyle_path(hairstyle) do %>
                     <%= medium_image(hairstyle) %>
