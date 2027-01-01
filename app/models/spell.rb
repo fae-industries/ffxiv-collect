@@ -42,7 +42,7 @@ class Spell < ApplicationRecord
   scope :ordered, -> { order(:order) }
 
   def self.available_filters
-    %i(owned)
+    %i(owned patch_end)
   end
 
   def self.ransackable_attributes(auth_object = nil)

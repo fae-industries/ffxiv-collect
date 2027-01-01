@@ -37,6 +37,6 @@ class Emote < ApplicationRecord
   end
 
   def self.available_filters
-    %i(owned tradeable premium limited unknown)
+    %i(owned tradeable patch_end premium limited unknown)
   end
 end

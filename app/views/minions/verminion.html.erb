@@ -51,7 +51,7 @@
         </thead>
         <tbody>
           <% @minions.each do |minion| %>
-            <tr class="collectable no-fade<%= ' owned' if owned?(minion.id) %>">
+            <tr class="collectable no-fade<%= ' owned' if owned?(minion.id) %>" data-patch="<%= minion.patch %>">
               <td data-value="<%= minion.order %>">
                 <%= link_to(minion_path(minion)) do %>
                   <%= small_image(minion) %>

@@ -39,7 +39,7 @@
         <tbody>
           <% cache [@facewears.cache_key_with_version, @price_cache_key, I18n.locale] do %>
             <% @facewears.each do |facewear| %>
-              <tr class="<%= collectable_classes(facewear) %>">
+              <tr class="<%= collectable_classes(facewear) %>" data-patch="<%= facewear.patch %>">
                 <td data-value="<%= facewear.order %>">
                   <%= link_to(facewear_path(facewear)) do %>
                     <%= small_image(facewear) %>

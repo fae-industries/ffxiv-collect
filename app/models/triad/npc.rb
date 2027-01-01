@@ -45,7 +45,7 @@ class NPC < ApplicationRecord
   scope :valid, -> { where(excluded: false) }
 
   def self.available_filters
-    %i(owned)
+    %i(owned patch_end)
   end
 
   def self.defeated_npcs(character)

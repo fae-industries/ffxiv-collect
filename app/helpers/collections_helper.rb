@@ -1,4 +1,6 @@
 module CollectionsHelper
+  include Typeable
+
   def collectable_classes(collectable)
     "collectable#{' tradeable' if collectable.tradeable?}"
   end
@@ -102,6 +104,10 @@ module CollectionsHelper
     if collection.length > 0
       render 'shared/progress', value: (collection.map(&:id) & ids).size, min: 0, max: collection.length
     end
+  end
+
+  def patches()
+    collectable_types.flat_map { |type| type[:model].distinct.pluck(:patch) }.compact.uniq
   end
 
   def ownership_options(selected = nil)
@@ -357,12 +363,12 @@ module CollectionsHelper
         if action_name == 'index'
           %i(limited)
         else
-          %i(owned limited ranked_pvp)
+          %i(owned patch_end limited ranked_pvp)
         end
       when 'groups', 'free_companies'
         %i(premium limited ranked_pvp unknown)
       when 'search'
-        %i(owned tradeable gender premium limited ranked_pvp armoire unknown)
+        %i(owned tradeable patch_end gender premium limited ranked_pvp armoire unknown)
       when 'tomestones'
         %i(owned)
       when 'tools'

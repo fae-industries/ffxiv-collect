@@ -42,6 +42,6 @@ class Armoire < ApplicationRecord
   end
 
   def self.available_filters
-    %i(owned gender premium limited outfit unknown)
+    %i(owned gender patch_end premium limited outfit unknown)
   end
 end

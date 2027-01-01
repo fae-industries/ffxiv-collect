@@ -456,6 +456,7 @@ chs:
   owned: "已拥有"
   ownership: "有%{percent}的角色拥有"
   patch: "版本"
+  patch_end: "最大版本"
   premium: "商城"
   prices:
     price: "价格"

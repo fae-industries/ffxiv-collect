@@ -37,7 +37,7 @@ class Outfit < ApplicationRecord
   end
 
   def self.available_filters
-    %i(owned tradeable gender premium limited ranked_pvp armoire unknown)
+    %i(owned tradeable patch_end gender premium limited ranked_pvp armoire unknown)
   end
 
   def self.ransackable_associations(auth_object = nil)

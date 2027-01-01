@@ -31,7 +31,7 @@
         <tbody>
           <% cache [@achievements.cache_key_with_version, I18n.locale] do %>
             <% @achievements.each do |achievement| %>
-              <tr class="<%= collectable_classes(achievement) %>">
+              <tr class="<%= collectable_classes(achievement) %>" data-patch="<%= achievement.patch %>">
                 <td class="wide hide-xs">
                   <div class="d-flex align-items-center">
                     <%= achievement_item_image(achievement) %>

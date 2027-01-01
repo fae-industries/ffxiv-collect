@@ -39,7 +39,7 @@
         <tbody>
           <% cache [@frames.cache_key_with_version, I18n.locale] do %>
             <% @frames.each do |frame| %>
-              <tr class="<%= collectable_classes(frame) %>">
+              <tr class="<%= collectable_classes(frame) %>" data-patch="<%= frame.patch %>">
                 <td data-value="<%= frame.order %>">
                   <%= link_to frame_path(frame) do %>
                     <%= small_image(frame) %>

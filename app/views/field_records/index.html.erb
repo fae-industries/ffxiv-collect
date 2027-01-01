@@ -35,7 +35,7 @@
         <tbody>
           <% cache [@records.cache_key_with_version, I18n.locale] do %>
             <% @records.each do |record| %>
-              <tr class="<%= collectable_classes(record) %>">
+              <tr class="<%= collectable_classes(record) %>" data-patch="<%= record.patch %>">
                 <td class="record-icon">
                   <%= link_to(field_record_path(record), class: 'unstyled d-flex align-items-center') do %>
                     <span class="mr-2"><%= format_record_number(record) %></span>

@@ -35,7 +35,7 @@ class Hairstyle < ApplicationRecord
   scope :ordered, -> { order(patch: :desc, id: :desc) }
 
   def self.available_filters
-    %i(owned tradeable gender premium limited unknown)
+    %i(owned tradeable patch_end gender premium limited unknown)
   end
 
   def self.ransackable_attributes(auth_object = nil)

@@ -459,6 +459,7 @@ de:
   owned: "In Besitz"
   ownership: "In Besitz von %{percent} der Charaktere"
   patch: "Patch"
+  patch_end: "Maximaler Patch"
   premium: "Premium"
   prices:
     price: "Preis"
